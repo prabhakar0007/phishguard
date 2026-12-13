@@ -39,17 +39,15 @@ def check_url(url: str) -> dict:
     if prob >= 0.65:
         verdict, level = "PHISHING", "high"
         if not reasons:
-            reasons.append("Model ko is link ke kai patterns phishing jaise "
-                           "lage hain.")
+            reasons.append("The model found several phishing-like patterns in this link.")
     elif prob >= 0.40:
         verdict, level = "SUSPICIOUS", "medium"
         if not reasons:
-            reasons.append("Kuch patterns ajeeb hain — bina jaanch ke login "
-                           "ya payment mat karo.")
+            reasons.append("Some patterns look unusual — verify the link before logging in or making a payment.")
     else:
         verdict, level = "LIKELY SAFE", "low"
-        reasons = reasons or ["Koi bada khatre wala pattern nahi mila. "
-                              "Phir bhi, anjaan link par hamesha dhyaan do."]
+        reasons = reasons or ["No major warning signs were found. "
+                              "Always exercise caution with unfamiliar links."]
 
     return {
         "url": url,

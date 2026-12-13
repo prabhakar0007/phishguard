@@ -24,13 +24,13 @@ function pgCheck(url) {
   let verdict, level;
   if (prob >= 0.65) {
     verdict = "PHISHING"; level = "high";
-    if (!reasons.length) reasons = ["Model ko is link ke kai patterns phishing jaise lage hain."];
+    if (!reasons.length) reasons = ["The model found several phishing-like patterns in this link."];
   } else if (prob >= 0.40) {
     verdict = "SUSPICIOUS"; level = "medium";
-    if (!reasons.length) reasons = ["Kuch patterns ajeeb hain — bina jaanch ke login ya payment mat karo."];
+    if (!reasons.length) reasons = ["Some patterns look unusual — verify the link before logging in or making a payment."];
   } else {
     verdict = "LIKELY SAFE"; level = "low";
-    if (!reasons.length) reasons = ["Koi bada khatre wala pattern nahi mila. Phir bhi, anjaan link par hamesha dhyaan do."];
+    if (!reasons.length) reasons = ["No major warning signs were found. Always exercise caution with unfamiliar links."];
   }
   return {
     url, verdict, risk_level: level,

@@ -1,6 +1,6 @@
 /* PhishGuard — URL feature extraction (JavaScript port of features.py).
    Computes the same 27 features from the URL string alone, plus the
-   Hindi explanation rules. Requires PG_TOP_DOMAINS (top_domains.js). */
+   English explanation rules. Requires PG_TOP_DOMAINS (top_domains.js). */
 
 const PG_BRANDS = {
   paypal: "paypal.com", amazon: "amazon.", apple: "apple.com",
@@ -160,22 +160,22 @@ function pgExplain(url) {
   const host = p ? (p.hostname || "").toLowerCase() : "";
   const f = pgExtractFeatures(url);
   const reasons = [];
-  if (f.has_ip_host) reasons.push("Domain ki jagah seedha IP address use ho raha hai — asli companies aisa kabhi nahi karti.");
-  if (f.brand_in_host) reasons.push("Naam kisi badi brand jaisa hai, lekin domain us brand ka asal domain nahi hai — nakal ki koshish lagti hai.");
-  if (f.brand_in_path) reasons.push("Link ke andar kisi brand ka naam istemal hai, jabki website khud kisi aur ki hai.");
+  if (f.has_ip_host) reasons.push("An IP address is used instead of a domain — legitimate companies rarely do this.");
+  if (f.brand_in_host) reasons.push("The name resembles a major brand, but the domain is not the brand's legitimate domain — this may be an impersonation attempt.");
+  if (f.brand_in_path) reasons.push("A brand name appears in the link, but the website belongs to someone else.");
   if (f.suspicious_tld) {
     const tld = host.includes(".") ? host.split(".").pop() : "";
-    reasons.push("Domain ka ant (." + tld + ") saste/abuse ke liye badnaam extension me hai — phishing me bahut common hai.");
+    reasons.push("The domain suffix (." + tld + ") is associated with low-cost or abusive registrations and is common in phishing links.");
   }
-  if (f.is_https === 0) reasons.push("HTTPS nahi hai — connection surakshit nahi hai; asli bank/login sites hamesha HTTPS hoti hain.");
-  if (f.has_at_symbol) reasons.push("Link me '@' hai — browser '@' se pehle wala hissa ignore kar deta hai; ye purani chhupane wali trick hai.");
-  if (f.num_subdomains >= 3) reasons.push("Bahut saare subdomains (" + f.num_subdomains + ") — asli naam ko beech me chhupaya gaya lagta hai.");
-  if (f.keyword_count >= 3) reasons.push("Link me login/verify/claim type ke dabav wale shabd kai baar aaye hain.");
-  if (f.is_shortener) reasons.push("Ye ek URL shortener hai — asli destination chhupa hua hai, kholne se pehle jaanch zaroori hai.");
-  if (f.has_punycode) reasons.push("Punycode domain hai — akshar dusri bhasha ke nakli aksharo se milte-julte ho sakte hain.");
-  if (f.has_port) reasons.push("Link me alag port number hai — aam websites me aisa nahi hota.");
-  if (f.url_length >= 90) reasons.push("Link bahut lamba hai (" + f.url_length + " characters) — phishing links aksar lambe aur uljhe hue hote hain.");
-  if (f.entropy_host >= 4.2) reasons.push("Domain ka naam ajeeb/ulti-seedhi aksharo wala lagta hai — machine se banaya gaya ho sakta hai.");
+  if (f.is_https === 0) reasons.push("HTTPS is not used — the connection is not secure; legitimate bank and login sites usually use HTTPS.");
+  if (f.has_at_symbol) reasons.push("The link contains '@'; browsers may treat the text before '@' differently. This is a common concealment trick.");
+  if (f.num_subdomains >= 3) reasons.push("There are many subdomains (" + f.num_subdomains + ") — the legitimate name may be hidden within the address.");
+  if (f.keyword_count >= 3) reasons.push("The link repeats pressure-related terms such as login, verify, or claim.");
+  if (f.is_shortener) reasons.push("This is a URL shortener — the real destination is hidden; verify it before opening.");
+  if (f.has_punycode) reasons.push("This is a Punycode domain — characters may imitate legitimate characters from another writing system.");
+  if (f.has_port) reasons.push("The link specifies an unusual port number — ordinary websites rarely do this.");
+  if (f.url_length >= 90) reasons.push("The link is unusually long (" + f.url_length + " characters) — phishing links are often long and complex.");
+  if (f.entropy_host >= 4.2) reasons.push("The domain name has unusual or highly random-looking characters — it may have been generated automatically.");
   return reasons;
 }
 

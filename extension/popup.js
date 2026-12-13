@@ -3,9 +3,9 @@ const $ = id => document.getElementById(id);
 
 const COLORS = { high: "#ef4444", medium: "#eab308", low: "#22c55e" };
 const LABELS = {
-  PHISHING: "🚨 PHISHING — KHATARNAK",
-  SUSPICIOUS: "⚠️ SHAK WALA LINK",
-  "LIKELY SAFE": "✅ ASAL LAGTA HAI",
+  PHISHING: "🚨 PHISHING — DANGEROUS",
+  SUSPICIOUS: "⚠️ SUSPICIOUS LINK",
+  "LIKELY SAFE": "✅ LIKELY SAFE",
 };
 
 function show(prefix, result) {
@@ -26,12 +26,12 @@ function show(prefix, result) {
 chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
   const url = tabs && tabs[0] ? tabs[0].url : "";
   if (!url || !/^https?:\/\//i.test(url)) {
-    $("cur").textContent = "Is page par check lagu nahi hota (browser ki apni page hai).";
+    $("cur").textContent = "This page cannot be checked (it is a browser-owned page).";
     return;
   }
   $("cur").textContent = url;
   try { show("", pgCheck(url)); } catch (e) {
-    $("cur").textContent = "Check nahi ho paya: " + e;
+    $("cur").textContent = "Could not check the link: " + e;
   }
 });
 
@@ -40,7 +40,7 @@ $("go").onclick = () => {
   if (!url) return;
   $("manualCard").style.display = "block";
   try { show("m", pgCheck(url)); } catch (e) {
-    $("mVerdict").textContent = "Check nahi ho paya";
+    $("mVerdict").textContent = "Could not check the link";
   }
 };
 $("manual").addEventListener("keydown", e => {

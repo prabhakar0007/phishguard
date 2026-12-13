@@ -221,43 +221,42 @@ def explain(url: str) -> list:
     reasons = []
 
     if f["has_ip_host"]:
-        reasons.append("Domain ki jagah seedha IP address use ho raha hai — "
-                       "asli companies aisa kabhi nahi karti.")
+        reasons.append("An IP address is used instead of a domain — "
+                       "legitimate companies rarely do this.")
     if f["brand_in_host"]:
-        reasons.append("Naam kisi badi brand jaisa hai, lekin domain us brand "
-                       "ka asal domain nahi hai — nakal ki koshish lagti hai.")
+        reasons.append("The name resembles a major brand, but the domain is not "
+                       "the brand's legitimate domain — this may be an impersonation attempt.")
     if f["brand_in_path"]:
-        reasons.append("Link ke andar kisi brand ka naam istemal hai, jabki "
-                       "website khud kisi aur ki hai.")
+        reasons.append("A brand name appears in the link, but the website "
+                       "belongs to someone else.")
     if f["suspicious_tld"]:
         tld = host.rsplit(".", 1)[-1] if "." in host else ""
-        reasons.append(f"Domain ka ant (.{tld}) saste/abuse ke liye badnaam "
-                       "extension me hai — phishing me bahut common hai.")
+        reasons.append(f"The domain suffix (.{tld}) is associated with low-cost or abusive "
+                       "registrations and is common in phishing links.")
     if f["is_https"] == 0:
-        reasons.append("HTTPS nahi hai — connection surakshit nahi hai; "
-                       "asli bank/login sites hamesha HTTPS hoti hain.")
+        reasons.append("HTTPS is not used — the connection is not secure; "
+                       "legitimate bank and login sites usually use HTTPS.")
     if f["has_at_symbol"]:
-        reasons.append("Link me '@' hai — browser '@' se pehle wala hissa "
-                       "ignore kar deta hai; ye purani chhupane wali trick hai.")
+        reasons.append("The link contains '@'; browsers may treat the text before "
+                       "'@' differently. This is a common concealment trick.")
     if f["num_subdomains"] >= 3:
-        reasons.append(f"Bahut saare subdomains ({f['num_subdomains']}) — "
-                       "asli naam ko beech me chhupaya gaya lagta hai.")
+        reasons.append(f"There are many subdomains ({f['num_subdomains']}) — "
+                       "the legitimate name may be hidden within the address.")
     if f["keyword_count"] >= 3:
-        reasons.append("Link me login/verify/claim type ke dabav wale shabd "
-                       "kai baar aaye hain.")
+        reasons.append("The link repeats pressure-related terms such as login, verify, or claim.")
     if f["is_shortener"]:
-        reasons.append("Ye ek URL shortener hai — asli destination chhupa "
-                       "hua hai, kholne se pehle jaanch zaroori hai.")
+        reasons.append("This is a URL shortener — the real destination is hidden; "
+                       "verify it before opening.")
     if f["has_punycode"]:
-        reasons.append("Punycode domain hai — akshar dusri bhasha ke nakli "
-                       "aksharo se milte-julte ho sakte hain.")
+        reasons.append("This is a Punycode domain — characters may imitate "
+                       "legitimate characters from another writing system.")
     if f["has_port"]:
-        reasons.append("Link me alag port number hai — aam websites me aisa "
-                       "nahi hota.")
+        reasons.append("The link specifies an unusual port number — "
+                       "ordinary websites rarely do this.")
     if f["url_length"] >= 90:
-        reasons.append(f"Link bahut lamba hai ({f['url_length']} characters) — "
-                       "phishing links aksar lambe aur uljhe hue hote hain.")
+        reasons.append(f"The link is unusually long ({f['url_length']} characters) — "
+                       "phishing links are often long and complex.")
     if f["entropy_host"] >= 4.2:
-        reasons.append("Domain ka naam ajeeb/ulti-seedhi aksharo wala lagta "
-                       "hai — machine se banaya gaya ho sakta hai.")
+        reasons.append("The domain name has unusual or highly random-looking characters — "
+                       "it may have been generated automatically.")
     return reasons

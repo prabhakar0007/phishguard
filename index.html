@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,25 +59,25 @@
   <header>
     <div class="logo">🛡️</div>
     <h1>PHISH<span>GUARD</span></h1>
-    <p class="tag">Koi bhi shak wala link paste karo — ML model batayega: asal hai ya phishing?</p>
+    <p class="tag">Paste any suspicious link — the ML model will tell you whether it is legitimate or phishing.</p>
   </header>
 
   <div class="stats">
     <div class="stat"><b>{{ (metrics.accuracy * 100) | round(1) }}%</b><small>TEST ACCURACY</small></div>
-    <div class="stat"><b>{{ metrics.dataset_rows }}</b><small>REAL URLs PAR TRAINED</small></div>
-    <div class="stat"><b>{{ (metrics.recall_phishing * 100) | round(1) }}%</b><small>PHISHING PAKDE</small></div>
+    <div class="stat"><b>{{ metrics.dataset_rows }}</b><small>TRAINED ON REAL URLs</small></div>
+    <div class="stat"><b>{{ (metrics.recall_phishing * 100) | round(1) }}%</b><small>PHISHING DETECTED</small></div>
   </div>
 
   <div class="box">
-    <label for="url">🔗 Check karne wala link yahan dalo:</label>
+    <label for="url">🔗 Enter a link to check:</label>
     <div class="row">
       <input id="url" type="text" placeholder="https://example.com/login" autocomplete="off">
-      <button id="go">Check Karo</button>
+      <button id="go">Check</button>
     </div>
     <div class="chips">
-      <button class="chip" data-u="https://www.google.com">✅ Asal: google.com</button>
-      <button class="chip" data-u="http://paypal-secure-login.xyz/verify/account?update=1">🎣 Nakli: PayPal wala</button>
-      <button class="chip" data-u="http://192.168.4.7/sbi-kyc-update/login">🎣 Nakli: SBI KYC wala</button>
+      <button class="chip" data-u="https://www.google.com">✅ Legitimate: google.com</button>
+      <button class="chip" data-u="http://paypal-secure-login.xyz/verify/account?update=1">🎣 Fake: PayPal</button>
+      <button class="chip" data-u="http://192.168.4.7/sbi-kyc-update/login">🎣 Fake: SBI KYC</button>
     </div>
 
     <div id="result">
@@ -88,16 +88,16 @@
     </div>
   </div>
 
-  <p class="note">Ye tool ek ML model hai jo {{ metrics.dataset_rows }} asal phishing aur asal
-  websites par trained hai. Koi bhi tool 100% sahi nahi hota — paise ya password
-  wala faisla hamesha website ka asal domain dekh kar hi lo.</p>
+  <p class="note">This tool is an ML model trained on {{ metrics.dataset_rows }} real phishing and
+  legitimate websites. No tool is 100% accurate — always verify the website's actual domain
+  before entering passwords or payment details.</p>
 </div>
 
 <script>
   const $ = id => document.getElementById(id);
   async function check(url) {
     if (!url) return;
-    $('go').textContent = 'Check ho raha hai...';
+    $('go').textContent = 'Checking...';
     try {
       const r = await fetch('/api/check', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -108,16 +108,16 @@
       box.style.display = 'block';
       box.className = d.risk_level;
       $('verdict').textContent =
-        d.verdict === 'PHISHING' ? '🚨 PHISHING — KHATARNAK LINK' :
-        d.verdict === 'SUSPICIOUS' ? '⚠️ SHAK WALA LINK — SAMBHAL KE' :
-        '✅ LIKELY SAFE — ASAL LAGTA HAI';
+        d.verdict === 'PHISHING' ? '🚨 PHISHING — DANGEROUS LINK' :
+        d.verdict === 'SUSPICIOUS' ? '⚠️ SUSPICIOUS LINK — PROCEED WITH CAUTION' :
+        '✅ LIKELY SAFE';
       $('bar').style.width = d.risk_percent + '%';
       $('pct').textContent = 'Phishing risk: ' + d.risk_percent + '%';
       $('reasons').innerHTML = d.reasons.map(x => '<li>' + x + '</li>').join('');
     } catch (e) {
-      alert('Kuch gadbad ho gayi, dobara try karo.');
+      alert('Something went wrong. Please try again.');
     }
-    $('go').textContent = 'Check Karo';
+    $('go').textContent = 'Check';
   }
   $('go').onclick = () => check($('url').value.trim());
   $('url').addEventListener('keydown', e => { if (e.key === 'Enter') check($('url').value.trim()); });
